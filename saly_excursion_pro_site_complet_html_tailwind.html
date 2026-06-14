@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Saly Excursion Pro — Excursions & Réservations</title>
+    <meta
+      name="description"
+      content="Saly Excursion Pro — Excursions à Saly : circuits, sorties en mer, visites culturelles. Réservation simple, galerie photo, contact 24/7."
+    />
+    <!-- Tailwind CDN (play/preset) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* petites animations personnalisées */
+      @keyframes floaty {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+      .floaty {
+        animation: floaty 4s ease-in-out infinite;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(6px);
+      }
+      /* animation pour les légendes de la galerie */
+      .caption-enter {
+        transform: translateY(10px);
+        opacity: 0;
+        transition: all 0.35s ease;
+      }
+      .caption-enter.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      /* carousel */
+      .carousel-track {
+        transition: transform 0.45s ease;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gradient-to-b from-sky-50 to-white text-slate-800 antialiased leading-relaxed"
+  >
+    <!-- NAV -->
+    <header class="fixed w-full z-40 bg-transparent">
+      <div
+        class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between"
+      >
+        <a href="#hero" class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-lg flex items-center justify-center bg-amber-400 shadow-md"
+          >
+            <!-- simple logo SVG -->
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M12 2L15 8H9L12 2Z" fill="#0f172a" />
+              <circle
+                cx="12"
+                cy="15"
+                r="6"
+                fill="#083344"
+                fill-opacity="0.12"
+              />
+            </svg>
+          </div>
+          <span class="font-bold text-lg">Saly Excursion Pro</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a href="#services" class="hover:underline">Excursions</a>
+          <a href="#gallery" class="hover:underline">Galerie</a>
+          <a href="#about" class="hover:underline">À propos</a>
+          <a href="#contact" class="hover:underline">Contact</a>
+          <button
+            id="bookBtn"
+            class="ml-2 bg-amber-500 text-white px-4 py-2 rounded-lg shadow hover:scale-105 transition"
+          >
+            Réserver
+          </button>
+        </nav>
+        <button id="navToggle" class="md:hidden p-2 rounded bg-white/60 glass">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            class="text-slate-800"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+      </div>
+      <div id="mobileNav" class="hidden md:hidden bg-white/90 glass shadow-lg">
+        <div class="px-4 py-4 flex flex-col gap-3">
+          <a href="#services">Excursions</a>
+          <a href="#gallery">Galerie</a>
+          <a href="#about">À propos</a>
+          <a href="#contact">Contact</a>
+          <button
+            id="bookBtnMobile"
+            class="mt-2 bg-amber-500 text-white px-4 py-2 rounded-lg"
+          >
+            Réserver
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <main class="pt-28">
+      <section
+        id="hero"
+        class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-8 items-center"
+      >
+        <div>
+          <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">
+            Saly Excursion Pro<br /><span class="text-amber-500"
+              >Explorez. Réservez. Vivez.</span
+            >
+          </h1>
+          <p class="mt-4 text-slate-600">
+            Sorties en mer, visites culturelles, safaris locaux et excursions
+            personnalisées au départ de Saly. Guides professionnels — disponible
+            24h/24.
+          </p>
+          <div class="mt-6 flex gap-3">
+            <button
+              id="heroBook"
+              class="bg-amber-500 text-white px-5 py-3 rounded-lg shadow hover:scale-105 transition"
+            >
+              Réserver maintenant
+            </button>
+            <a
+              href="#services"
+              class="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-white shadow hover:shadow-md"
+              >Nos excursions
+              <svg width="16" height="16" viewBox="0 0 24 24" class="ml-1">
+                <path
+                  d="M5 12h14M13 5l7 7-7 7"
+                  stroke="#0f172a"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  fill="none"
+                />
+              </svg>
+            </a>
+          </div>
+          <div class="mt-6 flex items-center gap-6 text-sm text-slate-600">
+            <div class="flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 2v6"
+                  stroke="#0f172a"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M20 12a8 8 0 11-16 0 8 8 0 0116 0z"
+                  stroke="#0f172a"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <div>
+                <div class="text-xs">Adresse</div>
+                <div class="font-medium">Sn Saly, 00221</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M3 5h18M3 12h18M3 19h18"
+                  stroke="#0f172a"
+                  stroke-width="1.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <div>
+                <div class="text-xs">Téléphone</div>
+                <div class="font-medium">77 174 69 94</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="rounded-2xl overflow-hidden shadow-lg">
+            <img
+              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
+              alt="Sortie en mer"
+              class="w-full h-80 object-cover"
+            />
+          </div>
+          <div
+            class="absolute -bottom-6 left-6 p-4 rounded-2xl glass shadow-lg w-72 floaty"
+          >
+            <div class="flex items-center gap-3">
+              <svg width="36" height="36" viewBox="0 0 24 24">
+                <path d="M3 12l2-2 4 4 8-8 4 4v6H3z" fill="#0f172a" />
+              </svg>
+              <div>
+                <div class="text-xs text-slate-500">Populaire</div>
+                <div class="font-semibold">
+                  Sortie en mer au coucher du soleil
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="services" class="max-w-6xl mx-auto px-4 py-12">
+        <h2 class="text-2xl font-bold">Nos excursions</h2>
+        <p class="mt-2 text-slate-600">
+          Choisissez parmi nos circuits conçus pour tous les goûts — mer,
+          culture, aventure.
+        </p>
+        <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- card -->
+          <article
+            class="bg-white rounded-2xl p-5 shadow hover:scale-102 transition"
+          >
+            <div class="flex items-center gap-4">
+              <div
+                class="w-14 h-14 rounded-lg flex items-center justify-center bg-amber-100"
+              >
+                <!-- icon bateau -->
+                <svg width="28" height="28" viewBox="0 0 24 24">
+                  <path d="M3 7l9 4 9-4v6H3V7z" fill="#b45309" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold">Sortie en mer</h3>
+                <p class="text-sm text-slate-500">
+                  Pêche, snorkeling et coucher de soleil — durée 4h.
+                </p>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between">
+              <div class="text-amber-600 font-bold">À partir de 25 000 XOF</div>
+              <button
+                class="btnBook text-sm px-3 py-2 bg-amber-500 text-white rounded"
+              >
+                Réserver
+              </button>
+            </div>
+          </article>
+
+          <article
+            class="bg-white rounded-2xl p-5 shadow hover:scale-102 transition"
+          >
+            <div class="flex items-center gap-4">
+              <div
+                class="w-14 h-14 rounded-lg flex items-center justify-center bg-sky-100"
+              >
+                <!-- icon nature -->
+                <svg width="28" height="28" viewBox="0 0 24 24">
+                  <path
+                    d="M12 2l3 6H9l3-6zM4 13l4-4 4 8H4v-4z"
+                    fill="#075985"
+                  />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold">Safari local</h3>
+                <p class="text-sm text-slate-500">
+                  Visite guidée des réserves et villages proches — journée
+                  complète.
+                </p>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between">
+              <div class="text-amber-600 font-bold">À partir de 40 000 XOF</div>
+              <button
+                class="btnBook text-sm px-3 py-2 bg-amber-500 text-white rounded"
+              >
+                Réserver
+              </button>
+            </div>
+          </article>
+
+          <article
+            class="bg-white rounded-2xl p-5 shadow hover:scale-102 transition"
+          >
+            <div class="flex items-center gap-4">
+              <div
+                class="w-14 h-14 rounded-lg flex items-center justify-center bg-emerald-100"
+              >
+                <!-- icon culture -->
+                <svg width="28" height="28" viewBox="0 0 24 24">
+                  <path d="M3 6h18v2H3V6zm2 6h14v8H5v-8z" fill="#064e3b" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold">Visite culturelle</h3>
+                <p class="text-sm text-slate-500">
+                  Musées, marchés et immersion locale — demi-journée.
+                </p>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between">
+              <div class="text-amber-600 font-bold">À partir de 15 000 XOF</div>
+              <button
+                class="btnBook text-sm px-3 py-2 bg-amber-500 text-white rounded"
+              >
+                Réserver
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section id="gallery" class="max-w-6xl mx-auto px-4 py-12">
+        <h2 class="text-2xl font-bold">Galerie</h2>
+        <p class="mt-2 text-slate-600">
+          Quelques moments capturés lors de nos excursions.
+        </p>
+
+        <!-- simple carousel -->
+        <div class="mt-6 relative overflow-hidden rounded-2xl bg-white shadow">
+          <div
+            id="carouselTrack"
+            class="carousel-track flex w-full"
+            style="transform: translateX(0%)"
+          >
+            <div class="min-w-full p-6">
+              <img
+                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
+                alt="mer"
+                class="w-full h-64 object-cover rounded-lg"
+              />
+              <div class="mt-3 caption-enter show">
+                <strong>Sortie en mer — coucher de soleil</strong>
+              </div>
+            </div>
+            <div class="min-w-full p-6">
+              <img
+                src="https://lh3.googleusercontent.com/p/AF1QipPLUSs8QHJBJx1V-u2oG21hVQyXrcLoJy-8Tvml=s680-w680-h510-rw"
+                alt="village"
+                class="w-full h-64 object-cover rounded-lg"
+              />
+              <div class="mt-3 caption-enter">
+                <strong>Découverte des villages locaux</strong>
+              </div>
+            </div>
+            <div class="min-w-full p-6">
+              <img
+                src="https://lh3.googleusercontent.com/p/AF1QipMN5d3-Alg7ESeJ28d1rVdhFp3NtpcprJ6S5A9Q=s680-w680-h510-rw"
+                alt="safari"
+                class="w-full h-64 object-cover rounded-lg"
+              />
+              <div class="mt-3 caption-enter">
+                <strong>Safari & nature</strong>
+              </div>
+            </div>
+          </div>
+          <button
+            id="prev"
+            class="absolute left-4 top-1/2 -translate-y-1/2 p-2 rounded-full glass shadow"
+          >
+            ‹
+          </button>
+          <button
+            id="next"
+            class="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full glass shadow"
+          >
+            ›
+          </button>
+        </div>
+
+        <!-- thumbnail grid -->
+        <div class="mt-6 grid sm:grid-cols-3 gap-4">
+          <figure class="relative rounded-lg overflow-hidden group">
+            <img
+              src="https://lh3.googleusercontent.com/p/AF1QipM7ImNP7lbKTgXW4SXz404pWu5QRLVUZl5gl154=s680-w680-h510-rw"
+              alt="plage"
+              class="w-full h-48 object-cover group-hover:scale-105 transition"
+            />
+            <figcaption
+              class="absolute left-3 bottom-3 bg-black/40 text-white px-3 py-2 rounded"
+            >
+              Plages de Saly
+            </figcaption>
+          </figure>
+          <figure class="relative rounded-lg overflow-hidden group">
+            <img
+              src="https://lh3.googleusercontent.com/p/AF1QipPxPyWjeDZClNFChWOyRPCVw9oNK9dbJIkOCi4l=s680-w680-h510-rw"
+              alt="bateau"
+              class="w-full h-48 object-cover group-hover:scale-105 transition"
+            />
+            <figcaption
+              class="absolute left-3 bottom-3 bg-black/40 text-white px-3 py-2 rounded"
+            >
+              Pêche traditionnelle
+            </figcaption>
+          </figure>
+          <figure class="relative rounded-lg overflow-hidden group">
+            <img
+              src="https://lh3.googleusercontent.com/p/AF1QipOnRK5Wjn3lu2mckPPl5vpvtHBpYAPGkVj40jj6=s680-w680-h510-rw"
+              alt="marche"
+              class="w-full h-48 object-cover group-hover:scale-105 transition"
+            />
+            <figcaption
+              class="absolute left-3 bottom-3 bg-black/40 text-white px-3 py-2 rounded"
+            >
+              Marchés locaux
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section
+        id="about"
+        class="max-w-6xl mx-auto px-4 py-12 bg-white rounded-2xl shadow"
+      >
+        <div class="grid md:grid-cols-2 gap-6 items-center">
+          <div>
+            <h2 class="text-2xl font-bold">À propos de Saly Excursion Pro</h2>
+            <p class="mt-3 text-slate-600">
+              Nous sommes une équipe locale passionnée par le partage des
+              richesses naturelles et culturelles de la région. Guides
+              certifiés, bateaux sécurisés et itinéraires sur-mesure.
+            </p>
+            <ul class="mt-4 space-y-2 text-sm text-slate-600">
+              <li>✔ Guides francophones et anglophones</li>
+              <li>✔ Équipement sécurisé</li>
+              <li>✔ Assistance 24/7</li>
+            </ul>
+          </div>
+          <div class="relative">
+            <img
+              src="https://lh3.googleusercontent.com/p/AF1QipM5kZyIv0aCY35MLTYjfH4cR8CJYuZbdIiem4K7=s680-w680-h510-rw"
+              alt="guide"
+              class="rounded-xl shadow-lg"
+            />
+            <div class="absolute -top-6 right-6 p-3 rounded-lg glass">
+              <div class="text-xs text-slate-500">Meilleur vendeur</div>
+              <div class="font-semibold">Visite culturelle express</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="max-w-6xl mx-auto px-4 py-12">
+        <h2 class="text-2xl font-bold">Contact & Réservations</h2>
+        <div class="mt-6 grid md:grid-cols-2 gap-6 items-start">
+          <div class="bg-white rounded-2xl p-6 shadow">
+            <h3 class="font-semibold">Contactez-nous</h3>
+            <p class="text-sm text-slate-600 mt-2">
+              Disponible 24h/24 — réponse rapide.
+            </p>
+            <div class="mt-4 space-y-3">
+              <div class="text-sm">
+                <strong>Adresse:</strong> Sn Saly, 00221
+              </div>
+              <div class="text-sm"><strong>Tél:</strong> 77 174 69 94</div>
+              <div class="text-sm">
+                <strong>Horaires:</strong> Ouvert 24h/24
+              </div>
+            </div>
+            <form id="contactForm" class="mt-4 space-y-3">
+              <input
+                required
+                name="name"
+                placeholder="Votre nom"
+                class="w-full p-3 border rounded-lg"
+              />
+              <input
+                required
+                name="email"
+                placeholder="Email"
+                type="email"
+                class="w-full p-3 border rounded-lg"
+              />
+              <textarea
+                required
+                name="message"
+                placeholder="Message"
+                class="w-full p-3 border rounded-lg h-28"
+              ></textarea>
+              <div class="flex items-center gap-3">
+                <button
+                  type="submit"
+                  class="bg-amber-500 text-white px-4 py-2 rounded-lg"
+                >
+                  Envoyer
+                </button>
+                <button
+                  type="button"
+                  id="phoneCall"
+                  class="px-4 py-2 rounded-lg border"
+                >
+                  Appeler
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow">
+            <h3 class="font-semibold">Notre emplacement</h3>
+            <p class="text-sm text-slate-600 mt-2">
+              Retrouvez-nous sur la carte — point de départ des excursions.
+            </p>
+            <!-- Embed map (remplacer la clé/iframe si nécessaire) -->
+            <div class="mt-4 w-full h-64 rounded overflow-hidden">
+              <iframe
+                class="w-full h-full"
+                frameborder="0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=Saly%20Senegal&output=embed"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="mt-10 py-8 bg-slate-900 text-white">
+        <div
+          class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4"
+        >
+          <div>
+            <div class="font-semibold">Saly Excursion Pro</div>
+            <div class="text-sm text-slate-300">
+              © " + new Date().getFullYear() + " Saly Excursion Pro
+            </div>
+          </div>
+          <div class="text-sm text-slate-300">
+            Téléphone: 77 174 69 94 — Disponible 24/7
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Modal Réservation simple -->
+    <div
+      id="modal"
+      class="fixed inset-0 hidden items-center justify-center bg-black/40 z-50"
+    >
+      <div class="bg-white rounded-2xl w-11/12 max-w-xl p-6 shadow-lg">
+        <h3 class="text-lg font-bold">Réserver une excursion</h3>
+        <form id="bookForm" class="mt-4 space-y-3">
+          <input
+            required
+            name="name"
+            placeholder="Votre nom"
+            class="w-full p-3 border rounded-lg"
+          />
+          <input
+            required
+            name="phone"
+            placeholder="Téléphone"
+            class="w-full p-3 border rounded-lg"
+          />
+          <select name="excursion" class="w-full p-3 border rounded-lg">
+            <option>Sortie en mer — 25 000 XOF</option>
+            <option>Safari local — 40 000 XOF</option>
+            <option>Visite culturelle — 15 000 XOF</option>
+          </select>
+          <div class="flex items-center justify-end gap-3">
+            <button
+              type="button"
+              id="closeModal"
+              class="px-4 py-2 rounded border"
+            >
+              Annuler
+            </button>
+            <button
+              type="submit"
+              class="px-4 py-2 rounded bg-amber-500 text-white"
+            >
+              Confirmer
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // nav toggle
+      document.getElementById("navToggle").addEventListener("click", () => {
+        const m = document.getElementById("mobileNav");
+        m.classList.toggle("hidden");
+      });
+
+      // modal open/close
+      const modal = document.getElementById("modal");
+      function openModal() {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+      function closeModal() {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+      document.getElementById("bookBtn")?.addEventListener("click", openModal);
+      document
+        .getElementById("bookBtnMobile")
+        ?.addEventListener("click", openModal);
+      document.getElementById("heroBook")?.addEventListener("click", openModal);
+      document
+        .getElementById("closeModal")
+        ?.addEventListener("click", closeModal);
+
+      // simple booking handlers (demo) — ici vous pouvez envoyer au serveur
+      document.getElementById("bookForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        alert(
+          "Merci — votre demande de réservation a été reçue. Nous vous contacterons au plus vite."
+        );
+        closeModal();
+      });
+
+      // contact form demo
+      document.getElementById("contactForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        alert("Message envoyé — nous revenons vers vous rapidement.");
+        e.target.reset();
+      });
+      document.getElementById("phoneCall").addEventListener("click", () => {
+        window.location.href = "tel:+221771746994";
+      });
+
+      // gallery carousel
+      const track = document.getElementById("carouselTrack");
+      const slides = track.children.length;
+      let index = 0;
+      function showSlide(i) {
+        index = (i + slides) % slides;
+        track.style.transform = `translateX(-${index * 100}%)`;
+        // captions animation
+        const caps = track.querySelectorAll(".caption-enter");
+        caps.forEach((c, idx) => {
+          c.classList.remove("show");
+          if (idx === index) setTimeout(() => c.classList.add("show"), 60);
+        });
+      }
+      document
+        .getElementById("prev")
+        .addEventListener("click", () => showSlide(index - 1));
+      document
+        .getElementById("next")
+        .addEventListener("click", () => showSlide(index + 1));
+
+      // autorun carousel simple
+      setInterval(() => showSlide(index + 1), 6000);
+
+      // book buttons inside cards
+      document
+        .querySelectorAll(".btnBook")
+        .forEach((b) => b.addEventListener("click", openModal));
+    </script>
+  </body>
+</html>
